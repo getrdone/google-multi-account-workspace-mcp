@@ -24,7 +24,7 @@ module.exports = {
     `${ACCOUNTS}. ` +
     'If the request does not say which account, search the likely one first and say which you used. ' +
     'Never send email, share files or delete anything unless the request says so explicitly; prefer drafts. ' +
-    'If a tool says authentication is needed, call start_google_auth with that email and tell the user to approve the page in his browser.',
+    'If a tool says authentication is needed, call start_google_auth with that email and tell the user to approve the page in their browser.',
   instructionsPrompt: 'Do the task with the Google tools, then report the result briefly with links.',
   stepPrompt: 'Continue. Call end_turn when the task is done.',
 };

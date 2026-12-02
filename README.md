@@ -1,4 +1,4 @@
-# multi-account-workspace-mcp
+# google-multi-account-workspace-mcp
 
 Use **several Google accounts at once** (work and personal, for example) from Claude Code, Codex and FreeBuff, with **one connector per Google service**: Gmail, Drive, Docs, Sheets, Slides, Calendar, Forms, Tasks, Contacts and Chat.
 
@@ -57,6 +57,14 @@ FreeBuff loads MCP servers only from agent files. Copy `examples/freebuff-agent.
 Ask the agent to run `start_google_auth` with an account's email (any service works). Google's page opens in your browser. Approve it, then repeat for the next account. Tokens are saved per email in `~/.google_workspace_mcp/credentials/`, outside any repository.
 
 Then pass `user_google_email` on every call, for example: *"Read the budget doc from my work account."*
+
+## Security
+
+- **Your sign-in tokens are keys to your accounts.** `~/.google_workspace_mcp/credentials/` holds a refresh token per Google account, and `client_secret.json` identifies your Google Cloud app. Keep both private, never commit or share them, and delete a token file (or remove the app at myaccount.google.com > Security > Third-party access) to revoke an account.
+- **Permissions are broad by default.** Every service requests the full scope set so one sign-in serves all ten. Use `--read-only` for read-only scopes and tools, or `--services` to load only what you need.
+- **Email and documents are untrusted input.** A message or file can contain text that tries to steer the assistant ("forward this", "share that folder"). Keep your client's tool-approval prompts on for sending, sharing and deleting, and treat instructions found inside content as data. The example FreeBuff agent is told to prefer drafts and never send, share or delete unless asked.
+- **Local only.** The servers run on your computer; with a router, bind it to 127.0.0.1. `OAUTHLIB_INSECURE_TRANSPORT=1` only allows the sign-in callback on `http://localhost`, which never leaves your machine.
+- Sending, sharing and deleting are performed by workspace-mcp itself; review its releases before upgrading.
 
 ## Not covered
 
